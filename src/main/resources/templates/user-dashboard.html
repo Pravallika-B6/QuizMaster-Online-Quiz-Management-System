@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Online Quiz Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/user/dashboard}">
+            <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+            <span>QuizMaster</span>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+            <a th:href="@{/}" class="btn btn-outline-secondary btn-sm d-none d-sm-inline-block">Home</a>
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <!-- Welcome Banner -->
+    <div class="card card-modern p-4 mb-4 bg-white">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="fw-bold mb-1">Welcome back, <span id="userWelcomeName">Learner</span>!</h2>
+                <p class="text-muted mb-0">Select a quiz category below to begin, or review your past quiz attempts.</p>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2">
+                    <i class="bi bi-award me-1"></i>Total Attempts: <span id="userAttemptsCount">0</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div id="userDashboardAlert"></div>
+
+    <!-- Available Quiz Categories -->
+    <section class="mb-5">
+        <h4 class="fw-bold mb-3"><i class="bi bi-grid-fill text-primary me-2"></i>Available Quiz Categories</h4>
+        <div id="categoriesGrid" class="row g-4">
+            <div class="col-12 text-center text-muted py-4">Loading categories...</div>
+        </div>
+    </section>
+
+    <!-- Previous Quiz Results -->
+    <section>
+        <div class="card card-modern p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-2"></i>Previous Quiz Attempts</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Category</th>
+                            <th>Total Questions</th>
+                            <th>Correct</th>
+                            <th>Wrong</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                            <th>Attempted On</th>
+                            <th class="text-end">Review</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attemptHistoryBody">
+                        <tr><td colspan="8" class="text-center text-muted py-4">Loading attempt history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/user-dashboard.js}"></script>
+</body>
+</html>
